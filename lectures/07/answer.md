@@ -100,4 +100,10 @@
 
 ## 片付け
 
-提出後、12月14日中に今回作成したリソースとstate用バケットを削除する予定。
+2026年12月14日、提出後に完了。
+
+- 作成した36件と削除計画の対象が一致することを確認し、保存した削除計画を適用した。
+- Terraform の最終行　`Apply complete! Resources: 0 added, 0 changed, 36 destroyed.`
+- `terraform state list` が空になった後、AWS SDKで管理用バケットの全バージョンと削除マーカーを消してからバケットを削除した。表示は `Confirmed state empty. Deleted simplechat-tfstate-<ACCOUNT_ID>-us-east-1.`
+- AWS SDKでCloudFront、Lambda、Cognito、API Gateway、配信用・管理用の両S3バケット、Lambda用IAMロール、CloudWatch Logsのロググループが残っていないことを確認した。
+- ローカルで作業したため、今回起動したCodespaceはない。
